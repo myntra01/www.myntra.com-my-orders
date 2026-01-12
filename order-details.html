@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Details</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+<!-- Top Bar -->
+<div class="bg-white shadow-sm flex items-center px-4 py-3 sticky top-0">
+  <button onclick="history.back()" class="mr-3 text-lg">←</button>
+  <h1 class="text-lg font-semibold">Order Details</h1>
+</div>
+
+<!-- Content -->
+<div class="p-4 space-y-4 flex-1">
+
+  <!-- Delivery -->
+  <div class="bg-white rounded-xl p-4 shadow">
+    <p class="text-green-600 font-semibold">✔ Delivered</p>
+    <p class="text-sm text-gray-500 delivery-date"></p>
+  </div>
+
+  <!-- Product -->
+  <div class="bg-white rounded-xl p-4 shadow flex space-x-4">
+    <img class="w-24 h-24 rounded-lg object-cover product-img">
+    <div>
+      <h3 class="font-semibold product-name"></h3>
+      <p class="text-sm text-gray-600 product-desc"></p>
+      <p class="text-sm text-gray-500 product-size"></p>
+      <p class="font-semibold mt-2 product-price"></p>
+    </div>
+  </div>
+
+  <!-- Payment -->
+  <div class="bg-white rounded-xl p-4 shadow">
+    <h3 class="font-semibold mb-2">Payment Details</h3>
+
+    <div class="flex justify-between text-sm">
+      <span>Item Total</span><span class="item-total"></span>
+    </div>
+    <div class="flex justify-between text-sm">
+      <span>Discount</span><span class="discount"></span>
+    </div>
+    <div class="flex justify-between text-sm">
+      <span>GST</span><span class="gst"></span>
+    </div>
+
+    <hr class="my-2">
+
+    <div class="flex justify-between font-semibold">
+      <span>Total Paid</span><span class="total-paid"></span>
+    </div>
+  </div>
+
+  <!-- Invoice Button -->
+  <button
+    onclick="openInvoice()"
+    class="w-full bg-black text-white py-3 rounded-xl font-medium">
+    View Tax Invoice
+  </button>
+
+</div>
+
+<!-- Footer -->
+<footer class="text-center text-sm text-gray-500 py-4">
+  Thanks for ordering ❤️
+</footer>
+
+<script>
+const orders = [
+  {
+    id: 1,
+    product: 'Roadster',
+    desc: 'Colourblocked Drop-Shoulder Sleeves Relaxed T-shirt',
+    size: 'S',
+    img: 'i1.png',
+    itemTotal: 5249.00,
+    discount: 2869.00,
+    gst: 119.00,
+    deliveredOn: 'Sat, 10 Jan'
+  },
+  {
+    id: 2,
+    product: 'Roadster',
+    desc: 'Men Navy Blue Colourblocked Round Neck Cotton T-shirt',
+    size: 'S',
+    img: 'i2.png',
+    itemTotal: 5799.00,
+    discount: 3312.33,
+    gst: 124.33,
+    deliveredOn: 'Sat, 10 Jan'
+  },
+  {
+    id: 3,
+    product: 'Roadster',
+    desc: 'Men Black Solid Round Neck Pure Cotton T-shirt',
+    size: 'S',
+    img: 'i3.png',
+    itemTotal: 4399.00,
+    discount: 2371.38,
+    gst: 101.38,
+    deliveredOn: 'Sat, 10 Jan'
+  },
+  {
+    id: 4,
+    product: 'Roadster',
+    desc: 'Men Green Printed Round Neck Pure Cotton T-shirt',
+    size: 'S',
+    img: 'i4.png',
+    itemTotal: 3699.00,
+    discount: 1795.20,
+    gst: 95.20,
+    deliveredOn: 'Sat, 10 Jan'
+  }
+];
+
+// Read orderId from URL
+const params = new URLSearchParams(window.location.search);
+const orderId = parseInt(params.get('orderId'));
+
+const order = orders.find(o => o.id === orderId);
+if (!order) alert('Order not found');
+
+// Calculate
+const totalPaid = order.itemTotal - order.discount + order.gst;
+
+// Fill UI
+document.querySelector('.product-name').innerText = order.product;
+document.querySelector('.product-desc').innerText = order.desc;
+document.querySelector('.product-size').innerText = "Size: " + order.size;
+document.querySelector('.product-img').src = order.img;
+document.querySelector('.product-price').innerText = "₹" + totalPaid.toFixed(2);
+document.querySelector('.delivery-date').innerText =
+  "Delivered on " + order.deliveredOn;
+
+document.querySelector('.item-total').innerText = "₹" + order.itemTotal.toFixed(2);
+document.querySelector('.discount').innerText = "-₹" + order.discount.toFixed(2);
+document.querySelector('.gst').innerText = "₹" + order.gst.toFixed(2);
+document.querySelector('.total-paid').innerText = "₹" + totalPaid.toFixed(2);
+
+// Invoice open (same PDF for all)
+function openInvoice() {
+  window.open('invoice.pdf', '_blank');
+}
+</script>
+
+</body>
+</html>

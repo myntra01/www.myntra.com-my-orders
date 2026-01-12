@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <!-- Top Bar -->
+  <div class="bg-white shadow-sm flex items-center px-4 py-3">
+    <!-- <button onclick="history.back()" class="mr-3">
+      ←
+    </button> -->
+    <h1 class="text-lg font-semibold">MY ACCOUNT</h1>
+  </div>
+
+  <!-- Profile Section -->
+<div class="bg-white mt-3 p-5 text-center">
+  <div class="flex flex-col items-center">
+    <!-- Profile Image -->
+    <img 
+      src="logo.jpg" 
+      alt="Profile Picture" 
+      class="w-20 h-20 rounded-full mb-3 object-cover"
+    >
+    
+    <p class="text-gray-700 text-sm font-medium">shreysalot2703@gmail.com</p>
+  </div>
+</div>
+
+
+  <!-- Menu Options -->
+  <div class="bg-white mt-3 divide-y divide-gray-200">
+    <div onclick="window.location.href='order.html'" class="flex justify-between items-center p-4 hover:bg-gray-50 cursor-pointer">
+      <div class="flex items-center space-x-3">
+        <span>📦</span>
+        <div>
+          <p class="font-semibold text-gray-800">Orders</p>
+          <p class="text-sm text-gray-500">Check your order status</p>
+        </div>
+      </div>
+      <span>›</span>
+    </div>
+
+    <div class="flex justify-between items-center p-4 hover:bg-gray-50 cursor-pointer">
+      <div class="flex items-center space-x-3">
+        <span>💖</span>
+        <div>
+          <p class="font-semibold text-gray-800">Collections & Wishlist</p>
+          <p class="text-sm text-gray-500">All your curated product collections</p>
+        </div>
+      </div>
+      <span>›</span>
+    </div>
+
+    <div class="flex justify-between items-center p-4 hover:bg-gray-50 cursor-pointer">
+      <div class="flex items-center space-x-3">
+        <span>💰</span>
+        <div>
+          <p class="font-semibold text-gray-800">Myntra Credit</p>
+          <p class="text-sm text-gray-500">Manage your refunds & gift cards</p>
+        </div>
+      </div>
+      <span>›</span>
+    </div>
+
+    <div class="flex justify-between items-center p-4 hover:bg-gray-50 cursor-pointer">
+      <div class="flex items-center space-x-3">
+        <span>🎁</span>
+        <div>
+          <p class="font-semibold text-gray-800">MynCash</p>
+          <p class="text-sm text-gray-500">Earn MynCash and use it at checkout</p>
+        </div>
+      </div>
+      <span>›</span>
+    </div>
+
+    <div class="flex justify-between items-center p-4 hover:bg-gray-50 cursor-pointer">
+      <div class="flex items-center space-x-3">
+        <span>💳</span>
+        <div>
+          <p class="font-semibold text-gray-800">Saved Cards</p>
+          <p class="text-sm text-gray-500">Save your cards for faster checkout</p>
+        </div>
+      </div>
+      <span>›</span>
+    </div>
+
+    <div class="flex justify-between items-center p-4 hover:bg-gray-50 cursor-pointer">
+      <div class="flex items-center space-x-3">
+        <span>💸</span>
+        <div>
+          <p class="font-semibold text-gray-800">Saved UPI</p>
+          <p class="text-sm text-gray-500">View your saved UPI</p>
+        </div>
+      </div>
+      <span>›</span>
+    </div>
+  </div>
+
+</body>
+</html>

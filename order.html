@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .modal-bg {
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .size-option.active {
+      @apply bg-blue-500 text-white;
+    }
+
+    .tick-circle {
+      position: relative;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: green;
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    .tick-circle::after {
+      content: '✔';
+      color: white;
+      font-size: 10px;
+      position: absolute;
+      top: 1px;
+      left: 2px;
+    }
+
+    .size-option.disabled {
+      @apply bg-gray-200 text-gray-400 cursor-not-allowed;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen pb-10">
+
+  <!-- Top Bar -->
+  <div class="bg-white shadow-sm flex items-center px-4 py-3 sticky top-0">
+    <button onclick="history.back()" class="mr-3 text-lg">←</button>
+    <h1 class="text-lg font-semibold">My Orders</h1>
+  </div>
+
+  <!-- Orders List -->
+  <div class="px-3 mt-2 space-y-3" id="ordersList">
+    <!-- Orders will be rendered by JS -->
+  </div>
+
+  <script>
+    const orders = [
+      { id: 1, product: 'Roadster', desc: 'ter Lifestyle Co.Colourblocked Drop-Shoulder Sleeves Relaxed T-shirt', size: 'S', img: 'i1.png', delivered: true },
+      { id: 2, product: 'Roadster', desc: 'ter Lifestyle Co Men Navy Blue Colourblocked Round Neck Cotton T-shirt', size: 'S', img: 'i2.png', delivered: true },
+      { id: 3, product: 'Roadster', desc: 'Men Black Solid Round Neck Pure Cotton T-shirt', size: 'S', img: 'i3.png', delivered: true },
+      { id: 4, product: 'Roadster', desc: 'ter Lifestyle Co Men Green Printed Round Neck Pure Cotton T-shirt', size: 'S', img: 'i4.png', delivered: true },
+    ];
+
+    const sizeOptions = ['S', 'M', 'L', 'XL'];
+
+    function getRandomOutOfStock() {
+      // randomly select some sizes to be out of stock
+      const outOfStock = {};
+      sizeOptions.forEach(s => {
+        outOfStock[s] = Math.random() < 0.25; // 25% chance to be out of stock
+      });
+      return outOfStock;
+    }
+
+    const ordersList = document.getElementById('ordersList');
+
+    orders.forEach(order => {
+      const outOfStock = getRandomOutOfStock();
+      const card = document.createElement('div');
+      card.className = 'bg-white rounded-2xl shadow p-4';
+      card.innerHTML = `
+        <div class="flex items-center space-x-2 text-sm text-gray-600 mb-2">
+            <div class="relative w-7 h-7">
+    <img src="box.png" class="w-7 h-7 rounded-full bg-gray-800 p-1" alt="box">
+    <span class="absolute -bottom-0.5 -right-0.5 bg-green-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">
+      ✔
+    </span>
+  </div>
+          <span class="text-green-600 font-semibold">Delivered</span>
+          <span>|</span>
+          <span class="text-gray-500">Express</span>
+          <span>• On Sat, 10 Jan</span>
+        </div>
+
+        <div class="flex space-x-3">
+          <img src="${order.img}" alt="product" class="rounded-lg w-20 h-20 object-cover">
+          <div class="flex-1">
+            <h3 class="font-semibold text-gray-800">${order.product}</h3>
+            <p class="text-sm text-gray-600">${order.desc}</p>
+            <p class="text-sm text-gray-500 mt-1">Size: ${order.size}</p>
+          </div>
+<button 
+  class="text-gray-500 text-xl"
+  onclick="openOrderDetails(${order.id})">
+  ›
+</button>
+        </div>
+
+        <div class="flex space-x-2 mt-4">
+          <button class="border border-gray-300 px-3 py-1 rounded-lg text-sm font-medium size-exchange-btn">
+            Size Exchange <span class="text-pink-500 text-xs ml-1">NEW</span>
+          </button>
+          <button class="border border-gray-300 px-3 py-1 rounded-lg text-sm font-medium return-btn">Return</button>
+        </div>
+
+        <div class="bg-pink-50 text-pink-700 text-sm mt-3 px-3 py-2 rounded-lg">
+          You can exchange this item with a different item
+        </div>
+        <p class="text-sm text-gray-700 mt-3">• Exchange/Return available till 17 Jan</p>
+
+        <div class="mt-3">
+          <div class="flex text-gray-300 text-xl space-x-1 cursor-pointer rating-stars" data-rating="0">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="text-sm text-gray-600 mt-1">Rate & Review to win <span class="text-green-600 font-medium">MynCash!</span></p>
+        </div>
+
+        <div class="flex items-center justify-between mt-3">
+          <p class="text-sm text-gray-600">Bought this for</p>
+          <div class="flex space-x-2">
+            <button class="bg-gray-200 px-3 py-1 rounded-lg text-sm">Shrey</button>
+            <button class="border border-gray-300 px-3 py-1 rounded-lg text-sm">Add Profile</button>
+          </div>
+        </div>
+
+        <!-- Size Modal -->
+        <div class="hidden fixed inset-0 flex items-center justify-center modal-bg z-50 size-modal">
+          <div class="bg-white rounded-xl p-6 w-80">
+            <h2 class="text-lg font-semibold mb-4">Select Size</h2>
+            <div class="flex flex-wrap gap-2 mb-4 size-options-container">
+              ${sizeOptions.map(s => `<button class="size-option border px-3 py-1 rounded-lg ${outOfStock[s] ? 'disabled' : ''}" ${outOfStock[s] ? 'disabled' : ''}>${s}${outOfStock[s] ? ' (Out of Stock)' : ''}</button>`).join('')}
+            </div>
+            <div class="flex justify-end space-x-2">
+              <button class="px-4 py-1 rounded-lg border close-size-modal">Cancel</button>
+<button class="px-4 py-1 rounded-lg bg-black text-white confirm-size-btn btn-dark">Confirm</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Return Modal -->
+        <div class="hidden fixed inset-0 flex items-center justify-center modal-bg z-50 return-modal">
+          <div class="bg-white rounded-xl p-6 w-80">
+            <h2 class="text-lg font-semibold mb-4">Return Policy</h2>
+           <div class="text-sm text-gray-600 mb-4 space-y-2">
+  <p>Items can be returned within <strong>7 days</strong> of delivery.</p>
+
+  <p>The product must be <strong>unused, unwashed,</strong> and in its <strong>original packaging</strong>.</p>
+
+  <p><strong>Returns are not accepted for:</strong></p>
+  <ul class="list-disc list-inside ml-2">
+    <li>Perishable goods</li>
+    <li>Personal care items</li>
+    <li>Customized products</li>
+  </ul>
+
+  <p>A valid <strong>order ID</strong> and <strong>invoice</strong> are required.</p>
+
+  <p>
+    Refunds will be processed within <strong>5–7 business days</strong> after inspection.
+  </p>
+
+  <p>
+    Shipping charges are <strong>non-refundable</strong> (unless the item is damaged or incorrect).
+  </p>
+</div>
+
+            <div class="flex items-center mb-4">
+              <input type="checkbox" class="mr-2 accept-terms">
+              <label class="text-sm">I accept the terms & conditions</label>
+            </div>
+            <div class="flex justify-end space-x-2">
+              <button class="px-4 py-1 rounded-lg border close-return-modal">Cancel</button>
+<button
+  class="px-4 py-1 rounded-lg bg-black text-white exchange-btn disabled:opacity-50"
+  disabled
+>
+  Exchange Process
+</button>
+            </div>
+          </div>
+        </div>
+      `;
+      ordersList.appendChild(card);
+
+      // --- Rating ---
+      const stars = card.querySelectorAll('.rating-stars span');
+      stars.forEach((star, index) => {
+        star.addEventListener('click', () => {
+          stars.forEach((s, i) => s.style.color = i <= index ? 'gold' : '#d1d5db');
+        });
+      });
+
+      // --- Size Modal ---
+      const sizeModal = card.querySelector('.size-modal');
+      const sizeButtons = card.querySelectorAll('.size-option');
+      let selectedSize = order.size;
+
+      card.querySelector('.size-exchange-btn').addEventListener('click', () => {
+        sizeModal.classList.remove('hidden');
+      });
+
+      card.querySelector('.close-size-modal').addEventListener('click', () => {
+        sizeModal.classList.add('hidden');
+      });
+
+      sizeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.disabled) return;
+          sizeButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedSize = btn.innerText.replace(' (Out of Stock)', '');
+        });
+      });
+
+      card.querySelector('.confirm-size-btn').addEventListener('click', () => {
+        alert('Size changed to ' + selectedSize);
+        sizeModal.classList.add('hidden');
+      });
+
+      // --- Return Modal ---
+      const returnModal = card.querySelector('.return-modal');
+      const acceptTerms = card.querySelector('.accept-terms');
+      const exchangeBtn = card.querySelector('.exchange-btn');
+
+      card.querySelector('.return-btn').addEventListener('click', () => {
+        returnModal.classList.remove('hidden');
+        exchangeBtn.disabled = !acceptTerms.checked;
+      });
+
+      card.querySelector('.close-return-modal').addEventListener('click', () => {
+        returnModal.classList.add('hidden');
+        acceptTerms.checked = false;
+        exchangeBtn.disabled = true;
+      });
+
+      acceptTerms.addEventListener('change', () => {
+        exchangeBtn.disabled = !acceptTerms.checked;
+      });
+
+      exchangeBtn.addEventListener('click', () => {
+        alert('Exchange process started!');
+        returnModal.classList.add('hidden');
+        acceptTerms.checked = false;
+        exchangeBtn.disabled = true;
+      });
+    });
+
+    function openOrderDetails(orderId) {
+      window.location.href = `order-details.html?orderId=${orderId}`;
+    }
+
+  </script>
+
+</body>
+
+</html>
